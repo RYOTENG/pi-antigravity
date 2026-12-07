@@ -18,6 +18,7 @@ import { getCreditsStatus } from "../utils/credits.js";
 import { safeError } from "../utils/security.js";
 import { antigravityFetch } from "../utils/http.js";
 import { extractRecommendedModelIds } from "../models/grouping.js";
+import { PROVIDER_ID } from "../models/models.js";
 import type {
   AccountUsage,
   ApiErrorBody,
@@ -430,7 +431,7 @@ export async function resolveApiKeyFromContext(
   ctx: ExtensionCommandContext,
 ): Promise<string | undefined> {
   try {
-    return await ctx.modelRegistry.getApiKeyForProvider("antigravity");
+    return await ctx.modelRegistry.getApiKeyForProvider(PROVIDER_ID);
   } catch {
     return undefined;
   }
