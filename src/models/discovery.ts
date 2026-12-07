@@ -12,6 +12,7 @@ import { ANTIGRAVITY_API, type AntigravityModelConfig } from "../types/types.js"
 import { antigravityEnv, isRecord } from "../utils/util.js";
 import { buildAntigravityCatalog, resolvedCatalog, type AntigravityCatalog } from "./grouping.js";
 import {
+  PROVIDER_ID,
   ANTIGRAVITY_MODELS,
   ANTIGRAVITY_ROUTING,
   applyAntigravityCatalog,
@@ -180,7 +181,7 @@ function toStoredModels(models: AntigravityModelConfig[]): Model<Api>[] {
   return models.map((model) => ({
     ...model,
     api: ANTIGRAVITY_API,
-    provider: "antigravity",
+    provider: PROVIDER_ID,
     baseUrl: DEFAULT_ENDPOINT,
   }));
 }

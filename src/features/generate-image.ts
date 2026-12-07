@@ -5,6 +5,7 @@
  */
 import { readFile, realpath } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
+import { PROVIDER_ID } from "../models/models.js";
 import {
   detectSupportedImageMimeTypeFromFile,
   type ExtensionAPI,
@@ -57,7 +58,7 @@ export default function (pi: ExtensionAPI): void {
       ),
     }),
     async execute(_toolCallId, params, signal, onUpdate, ctx) {
-      const apiKey = await ctx.modelRegistry.getApiKeyForProvider("antigravity");
+      const apiKey = await ctx.modelRegistry.getApiKeyForProvider(PROVIDER_ID);
       if (!apiKey) {
         throw new Error("No Antigravity credentials. Run /login antigravity first.");
       }
